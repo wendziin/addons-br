@@ -85,6 +85,7 @@ const els = {
   statBr: document.getElementById("statBr"),
   statPages: document.getElementById("statPages"),
   panelFoot: document.getElementById("panelFoot"),
+  installApp: document.getElementById("installApp"),
 };
 
 /* ============================================================
@@ -640,9 +641,49 @@ function setupEvents() {
   });
 }
 
+/* ============================================================
+   PWA
+   ============================================================ */
+
+function setupServiceWorker() {
+  if (!("serviceWorker" in navigator)) return;
+  navigator.serviceWorker.register("sw.js").catch((error) => {
+    console.warn("Service worker não registrado:", error);
+  });
+}
+
+function setupInstallPrompt() {
+  if (!els.installApp) return;
+
+  let deferredPrompt = null;
+
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    deferredPrompt = event;
+    els.installApp.hidden = false;
+  });
+
+  els.installApp.addEventListener("click", async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    els.installApp.hidden = true;
+  });
+
+  window.addEventListener("appinstalled", () => {
+    deferredPrompt = null;
+    els.installApp.hidden = true;
+  });
+}
+
 function init() {
   setupEvents();
+  setupInstallPrompt();
   loadCatalog();
+
+  if (document.readyState === "complete") setupServiceWorker();
+  else window.addEventListener("load", setupServiceWorker, { once: true });
 }
 
 init();

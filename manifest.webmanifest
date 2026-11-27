@@ -1,0 +1,35 @@
+{
+  "id": "/",
+  "name": "Addons BR — addons brasileiros para Stremio",
+  "short_name": "Addons BR",
+  "description": "Diretório independente dos addons brasileiros para Stremio, filtrados a partir do catálogo público de stremio-addons.net.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "background_color": "#05080d",
+  "theme_color": "#05080d",
+  "categories": ["entertainment", "utilities"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

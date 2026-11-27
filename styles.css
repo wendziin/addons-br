@@ -191,6 +191,28 @@ svg {
   color: var(--text);
 }
 
+.install-app {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border: 1px solid rgba(34, 214, 143, 0.42);
+  border-radius: 999px;
+  background: rgba(34, 214, 143, 0.13);
+  color: var(--green-light);
+  font-size: 0.78rem;
+  font-weight: 700;
+  transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.install-app:hover {
+  border-color: var(--green);
+  background: rgba(34, 214, 143, 0.22);
+  color: #d7fff0;
+  transform: translateY(-1px);
+}
+
 /* ---------- estrutura ---------- */
 
 .shell {
@@ -1113,9 +1135,21 @@ h1 {
     padding-bottom: 10px;
   }
 
+  .topbar-actions {
+    gap: 9px;
+  }
+
   .source-link {
     padding: 7px 10px;
     font-size: 0.74rem;
+  }
+
+  .install-app {
+    padding: 7px 10px;
+  }
+
+  .install-app span {
+    display: none;
   }
 
   .hero {

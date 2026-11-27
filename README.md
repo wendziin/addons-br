@@ -20,6 +20,7 @@ A API pública não oferece filtro por idioma. Este projeto resolve isso no pró
 - 🇵🇹 **Separa Portugal** — addons marcados como PT-PT/Tuga/SIC/TVI/RTP ficam de fora, a menos que tenham sinal brasileiro claro.
 - 🔍 **Busca e filtros locais** — pesquise por nome/descrição/categoria e filtre por tipo de conteúdo.
 - ⚡ **Instalação em um clique** — botão que abre o addon direto no Stremio via `stremio://`.
+- 📲 **PWA instalável e offline** — manifest + service worker: dá para instalar na tela inicial e a casca do site abre sem internet.
 - 📱 **Responsivo e sem dependências** — HTML, CSS e JS puros. Zero build, zero npm install.
 
 ## 🚀 Rodando localmente
@@ -31,6 +32,15 @@ python3 -m http.server 8080
 ```
 
 Abra <http://localhost:8080>. Também funciona abrindo o `index.html` direto no navegador, já que a API libera CORS para qualquer origem. A versão publicada fica em <https://addons-br.onrender.com>.
+
+## 📲 PWA (instalável e offline)
+
+O site é um PWA completo, sem build: [`manifest.webmanifest`](./manifest.webmanifest) descreve o app e [`sw.js`](./sw.js) guarda a casca em cache.
+
+- **Instalar:** no Chrome/Edge aparece o botão **Instalar app** na barra do topo (e o ícone de instalar na barra de endereço); no Android, “Adicionar à tela inicial”; no iOS/Safari, **Compartilhar → Adicionar à Tela de Início**.
+- **Offline:** a página, o CSS, o JS e os ícones são pré-cacheados no primeiro acesso. Sem internet, o app abre normalmente e o painel de erro avisa que o catálogo não pôde ser lido — os dados vêm sempre da API, então não há lista offline.
+- **Atualizações:** a navegação usa *network-first*, então um deploy novo aparece no próximo carregamento. Ao mudar os arquivos da casca, troque a versão `addons-br-v1` em `sw.js` para descartar o cache antigo.
+- O service worker só funciona em `http://localhost` ou HTTPS (não em `file://`).
 
 ## ☁️ Deploy no Render
 
@@ -66,10 +76,13 @@ O blueprint atual está publicado em <https://addons-br.onrender.com>. Não há 
 
 ```
 addons-br/
-├── index.html    # estrutura, template dos cards e explicação do filtro
-├── styles.css    # tema escuro, responsivo, skeletons e animações
-├── app.js        # regras de regex, fetch paginado, busca, filtros e render
-├── render.yaml   # blueprint de deploy estático no Render
+├── index.html            # estrutura, template dos cards e explicação do filtro
+├── styles.css            # tema escuro, responsivo, skeletons e animações
+├── app.js                # regras de regex, fetch paginado, busca, filtros, render e registro do SW
+├── manifest.webmanifest  # identidade do PWA (nome, cores, ícones, modo standalone)
+├── sw.js                 # service worker: precache da casca + fallback offline
+├── icons/                # ícones 192/512, maskable e apple-touch-icon
+├── render.yaml           # blueprint de deploy estático no Render
 └── README.md
 ```
 
@@ -82,9 +95,10 @@ Este projeto **não é afiliado** ao Stremio nem ao stremio-addons.net, e o nome
 ## 🛠 Próximos passos
 
 - [ ] Refinar o score com termos como "assista", "grátis", "nacional".
-- [ ] Cache local do catálogo por algumas horas.
+- [ ] Cache local do catálogo por algumas horas (o service worker hoje guarda só a casca).
 - [ ] Ordenação por estrelas/nome/novidades e filtro por categoria da API.
 - [ ] Página de detalhes com instâncias e link de configuração.
+- [ ] Atalhos no manifest para filtros (ex.: “Dublados”) e aviso de nova versão.
 
 ## 📄 Licença
 
