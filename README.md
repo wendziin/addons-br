@@ -1,6 +1,12 @@
 # Addons BR 🇧🇷
 
+[![Demo](https://img.shields.io/badge/demo-ao%20vivo-22d68f)](https://addons-br.onrender.com)
+[![Deploy](https://img.shields.io/badge/deploy-Render-46e3b7)](https://addons-br.onrender.com)
+[![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)](./LICENSE)
+
 > Diretório dos addons **brasileiros** para Stremio, garimpados em tempo real do catálogo público do [stremio-addons.net](https://stremio-addons.net).
+>
+> **Demo:** <https://addons-br.onrender.com>
 
 Projeto independente e da comunidade: **não é afiliado, endossado ou mantido pelo Stremio nem pelo stremio-addons.net**. As marcas citadas pertencem aos seus respectivos donos.
 
@@ -24,7 +30,7 @@ cd addons-br
 python3 -m http.server 8080
 ```
 
-Abra <http://localhost:8080>. Também funciona abrindo o `index.html` direto no navegador, já que a API libera CORS para qualquer origem.
+Abra <http://localhost:8080>. Também funciona abrindo o `index.html` direto no navegador, já que a API libera CORS para qualquer origem. A versão publicada fica em <https://addons-br.onrender.com>.
 
 ## ☁️ Deploy no Render
 
@@ -38,7 +44,7 @@ O projeto é 100% estático, então o Render hospeda de graça como **Static Sit
 
 **Opção B — manual:** **New → Static Site** → conecte o repositório → **Build Command** vazio, **Publish Directory** `.` → **Create Static Site**.
 
-> Não há variáveis de ambiente nem segredo nenhum. Cada `git push` na branch `main` dispara um novo deploy automático.
+O blueprint atual está publicado em <https://addons-br.onrender.com>. Não há variáveis de ambiente nem segredo nenhum: cada `git push` na branch `main` dispara um novo deploy automático.
 
 ## 🧪 Como o filtro funciona
 
