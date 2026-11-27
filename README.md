@@ -1,6 +1,8 @@
-# Stremio BR 🇧🇷
+# Addons BR 🇧🇷
 
-> Diretório dos addons **brasileiros** do Stremio, garimpados em tempo real do catálogo público do [stremio-addons.net](https://stremio-addons.net).
+> Diretório dos addons **brasileiros** para Stremio, garimpados em tempo real do catálogo público do [stremio-addons.net](https://stremio-addons.net).
+
+Projeto independente e da comunidade: **não é afiliado, endossado ou mantido pelo Stremio nem pelo stremio-addons.net**. As marcas citadas pertencem aos seus respectivos donos.
 
 A API pública não oferece filtro por idioma. Este projeto resolve isso no próprio navegador: lê **todos** os addons publicados, normaliza os acentos e aplica um sistema de pontuação nas descrições para separar o que fala com o público brasileiro — sem backend, sem banco, sem cadastro.
 
@@ -17,8 +19,8 @@ A API pública não oferece filtro por idioma. Este projeto resolve isso no pró
 ## 🚀 Rodando localmente
 
 ```bash
-git clone https://github.com/wendziin/stremio-br.git
-cd stremio-br
+git clone https://github.com/wendziin/addons-br.git
+cd addons-br
 python3 -m http.server 8080
 ```
 
@@ -31,8 +33,8 @@ O projeto é 100% estático, então o Render hospeda de graça como **Static Sit
 **Opção A — Blueprint (recomendado):** o arquivo [`render.yaml`](./render.yaml) já descreve o serviço.
 
 1. No [dashboard do Render](https://dashboard.render.com/), clique em **New → Blueprint**.
-2. Conecte o repositório `stremio-br` do GitHub.
-3. Confirme e aplique. O Render cria o site com `Publish Directory = .` e te dá uma URL `https://stremio-br.onrender.com`.
+2. Conecte o repositório `addons-br` do GitHub.
+3. Confirme e aplique. O Render cria o site com `Publish Directory = .` e te dá uma URL `https://addons-br.onrender.com`.
 
 **Opção B — manual:** **New → Static Site** → conecte o repositório → **Build Command** vazio, **Publish Directory** `.` → **Create Static Site**.
 
@@ -57,7 +59,7 @@ O projeto é 100% estático, então o Render hospeda de graça como **Static Sit
 ## 🗂 Estrutura
 
 ```
-stremio-br/
+addons-br/
 ├── index.html    # estrutura, template dos cards e explicação do filtro
 ├── styles.css    # tema escuro, responsivo, skeletons e animações
 ├── app.js        # regras de regex, fetch paginado, busca, filtros e render
@@ -69,7 +71,7 @@ stremio-br/
 
 A API do stremio-addons.net é pública, somente leitura e com CORS aberto. Os [termos de uso](https://docs.stremio-addons.net/docs/legal/terms-of-use) pedem crédito visível — por isso o link aparece no cabeçalho e no rodapé do site.
 
-Este projeto **não é afiliado** ao Stremio nem ao stremio-addons.net. Nenhum dado do usuário é coletado: o filtro roda inteiramente no navegador.
+Este projeto **não é afiliado** ao Stremio nem ao stremio-addons.net, e o nome do repositório não usa a marca Stremio justamente para deixar isso claro. Os addons listados pertencem aos seus autores. Nenhum dado do usuário é coletado: o filtro roda inteiramente no navegador.
 
 ## 🛠 Próximos passos
 

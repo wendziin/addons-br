@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: stremio-br
+    name: addons-br
     runtime: static
     staticPublishPath: .
     autoDeployTrigger: commit
