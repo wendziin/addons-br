@@ -1,0 +1,13 @@
+# sistema
+.DS_Store
+Thumbs.db
+
+# logs e temporários
+*.log
+_data/
+.check.txt
+.alive.txt
+
+# editores
+.vscode/
+.idea/

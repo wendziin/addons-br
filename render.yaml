@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: stremio-br
+    runtime: static
+    staticPublishPath: .
+    buildCommand: ""
+    autoDeployTrigger: commit
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
